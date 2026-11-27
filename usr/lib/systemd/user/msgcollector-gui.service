@@ -19,6 +19,14 @@ NotifyAccess=all
 WatchdogSec=30
 Restart=always
 
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+LockPersonality=true
+SystemCallFilter=~memfd_create
+SystemCallErrorNumber=EPERM
+NoExecPaths=/tmp /var/tmp /dev/shm
+NoNewPrivileges=yes
+
 [Install]
 ## Not functional in Qubes.
 ## systemctl --user status graphical-session.target
